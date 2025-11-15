@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>История продаж</title>
+  <link rel="stylesheet" href="/static/css/style.css"> <!-- Подключение файла со стилями -->
+</head>
+<body>
+<header> <!-- Шапка сайта -->
+  <img src="/static/img/logo.png" class="logo" alt="Логотип"> <!-- Картинка с логотипом -->
+    <h1> Мастер пол </h1>
+</header>
+
+<main>
+  <h2>История продаж</h2>
+  <table> <!-- Таблица с историей продаж -->
+  <tr>
+      <!-- Названия столбцов -->
+    <th>Продукция</th>
+    <th>Количество</th>
+    <th>Дата продажи</th>
+  </tr>
+
+  {% for item in history %} <!-- вывод строк таблицы -->
+  <tr>
+    <td>{{ item.produkt.naimenovanie }}</td>
+    <td>{{ item.kolichestvo_produkcii }}</td>
+    <td>{{ item.data_prodazhi }}</td>
+  </tr>
+  {% endfor %}
+</table>
+  <a href="/partners/" class="accent-btn">Вернуться</a> <!-- Кнопка возврата к списку партнёров -->
+</main>
+
+<!-- Подвал -->
+<footer>
+  <div class="footer-content">
+    <p>&copy; 2025 MasterPol. Все права защищены.</p>
+  </div>
+</footer>
+</body>
+</html>

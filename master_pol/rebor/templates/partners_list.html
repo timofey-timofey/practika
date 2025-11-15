@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Список партнёров</title>
+  <link rel="stylesheet" href="/static/css/style.css">  <!-- Подключение CSS стилей -->
+</head>
+<body>
+
+<!-- Шапка сайта с логотипом и названием компании -->
+<header>
+  <img src="/static/img/logo.png" class="logo">
+    <h1> Мастер пол </h1> <!-- Заголовок проекта -->
+</header>
+
+ <!-- блок заголовка и кнопки добавления -->
+<div class="page-section">
+  <h2>Список партнёров</h2>
+  <p><a class="accent-btn add-partner-btn" href="/partners/add/">Добавить партнёра</a></p> <!-- Кнопка добавления нового партнёра -->
+</div>
+
+<!-- список партнеров -->
+<div class="partners-container">
+  {% for item in partners_data %} <!-- Перебор всех партнёров -->
+  <div class="partner-card">
+    <div>
+        <!-- данные -->
+      <strong>{{ item.partner.naimenovanie_partnera }}</strong>
+      <p>Тип: {{ item.partner.tip_partnera }}</p>
+      <p>Директор: {{ item.partner.direktor }}</p>
+      <p>Телефон: {{ item.partner.telefon_partnera }}</p>
+        <p>Рейтинг: {{ item.partner.reiting }}</p>
+    </div>
+<!-- скидка и кнопки -->
+    <div class="right">
+      <span class="discount">{{ item.discount }}%</span> <!-- Размер скидки -->
+      <a class="edit-btn" href="/partners/{{ item.partner.id }}/edit/">Редактировать</a> <!-- Кнопка редактирования -->
+      <a class="history-btn" href="/partners/{{ item.partner.id }}/history/">История</a> <!-- Кнопка открытия истории покупок -->
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- расчет материала -->
+
+<div class="page-section">
+  <h2>Калькулятор материалов</h2>
+
+  <div class="form-container">
+    <form method="post">
+      {% csrf_token %} <!-- защита -->
+
+      <div class="form-group"> <!-- Поле выбора типа продукции -->
+        <label>Тип продукции:</label>
+        {{ form.product_type }}
+      </div>
+
+      <div class="form-group">  <!-- Поле выбора типа материала -->
+        <label>Тип материала:</label>
+        {{ form.material_type }}
+      </div>
+
+      <div class="form-group"> <!-- Количество единиц продукции -->
+        <label>Количество продукции:</label>
+        {{ form.product_quantity }}
+      </div>
+
+      <div class="form-group">  <!-- Параметр 1 -->
+        <label>Параметр 1:</label>
+        {{ form.param1 }}
+      </div>
+
+      <div class="form-group"> <!-- Параметр 2 -->
+        <label>Параметр 2:</label>
+        {{ form.param2 }}
+      </div>
+
+      <button class="save-btn">Рассчитать</button> <!-- Кнопка расчёта -->
+    </form>
+  </div>
+
+    <!-- Отображение результатов-->
+  {% if result != None %}
+  <div class="result-box">
+    {% if result == -1 %}
+      <p class="error">Ошибка: введены неверные данные.</p> <!-- Сообщение об ошибке -->
+    {% else %}
+      <p class="success">Необходимое количество материала: <b>{{ result }}</b></p>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+
+<footer> <!-- Подвал -->
+  <div class="footer-content">
+    <p>&copy; 2025 MasterPol. Все права защищены.</p>
+  </div>
+</footer>
+
+</body>
+</html>

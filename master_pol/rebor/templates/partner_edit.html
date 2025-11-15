@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Редактирование партнёра</title> <!-- Заголовок -->
+  <link rel="stylesheet" href="/static/css/style.css"> <!-- Подключение стилей -->
+</head>
+<body>
+
+<!--  шапка с логотипом и названием -->
+<header>
+  <img src="/static/img/logo.png" class="logo">
+    <h1> Мастер пол </h1>
+</header>
+
+<!-- блок с формой -->
+<div class="page-center">
+  <h2>
+    {% if is_new %}Добавить партнёра{% else %}Редактирование партнёра{% endif %} <!-- название меняется в зависимости от того создаем или редактируем  -->
+  </h2>
+
+    <!-- Блок оформления формы -->
+  <div class="form-container-center">
+    <form method="post">
+      {% csrf_token %}
+
+      <!-- Поле выбора типа партнёра -->
+        <div class="form-group">
+        <label>Тип партнера:</label>
+        {{ form.tip_partnera }}
+      </div>
+
+       <!-- Поле ввода названия партнёра -->
+        <div class="form-group">
+        <label>Наименование партнера:</label>
+        {{ form.naimenovanie_partnera }}
+      </div>
+
+      <div class="form-group">  <!-- Поле выбора директора -->
+        <label>Директор:</label>
+        {{ form.direktor }}
+      </div>
+
+      <div class="form-group"> <!-- Поле ввода email -->
+        <label>Email партнера:</label>
+        {{ form.email_partnera }}
+      </div>
+
+      <div class="form-group"> <!-- Поле ввода телефона -->
+        <label>Телефон партнера:</label>
+        {{ form.telefon_partnera }}
+      </div>
+
+      <div class="form-group"> <!-- Поле выбора адреса -->
+        <label>Адрес:</label>
+        {{ form.adres }}
+      </div>
+
+      <div class="form-group"> <!-- Поле ввода ИНН -->
+        <label>ИНН:</label>
+        {{ form.inn }}
+      </div>
+
+      <div class="form-group"> <!-- Поле ввода рейтинга -->
+        <label>Рейтинг:</label>
+        {{ form.reiting }}
+      </div>
+
+<!-- Кнопки сохранения и отмены -->
+      <div class="form-buttons-center">
+        <button class="save-btn">Сохранить</button>
+        <a class="cancel-btn" href="/partners/">Отмена</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Подвал -->
+<footer>
+  <div class="footer-content">
+    <p>&copy; 2025 MasterPol. Все права защищены.</p>
+  </div>
+</footer>
+
+</body>
+</html>
